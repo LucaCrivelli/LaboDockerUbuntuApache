@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dimostrazione dell'esecuzione di Apache in un container Docker">
+  <title>Apache dentro Docker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Laboratorio di Informatica · 4ª classe</p>
+        <h1>Apache è vivo nel container!</h1>
+        <p class="hero-copy">
+          Questa pagina è servita da Apache, in esecuzione dentro un container Docker.
+          Non stiamo usando una macchina virtuale: stiamo isolando un processo e le sue risorse.
+        </p>
+      </div>
+    </section>
+
+    <section class="content" aria-label="Concetti principali">
+      <article class="card">
+        <div class="card-number">1</div>
+        <h2>Immagine Docker</h2>
+        <p>
+          L'immagine contiene Ubuntu, Apache e i file del sito. È il modello leggibile che Docker usa per creare il container.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">2</div>
+        <h2>Container in esecuzione</h2>
+        <p>
+          Il container è un'istanza isolata dell'immagine. Apache resta in foreground e rappresenta il processo principale PID 1.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">3</div>
+        <h2>Porta pubblicata</h2>
+        <p>
+          La porta interna 80 viene collegata a una porta del computer grazie al parametro <code>-p</code> di <code>docker run</code>.
+        </p>
+      </article>
+    </section>
+
+    <section class="command-panel">
+      <div class="terminal">
+        <h2>Comando di avvio</h2>
+        <code><span class="prompt">$</span> docker run -d --name apache-test -p 8080:80 ubuntu-apache:1</code>
+        <code><span class="prompt">$</span> docker ps</code>
+      </div>
+
+      <div class="check">
+        <h2>Cosa abbiamo verificato</h2>
+        <ul>
+          <li>Il sito HTML viene caricato da Apache.</li>
+          <li>Il foglio CSS separato viene applicato correttamente.</li>
+          <li>La porta 80 del container è raggiungibile dall'esterno.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Demo Docker + Apache · laboratorio di sistemi e reti
+    </footer>
+  </main>
+</body>
+</html>

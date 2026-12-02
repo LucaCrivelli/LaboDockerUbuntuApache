@@ -1,9 +1,14 @@
 FROM ubuntu:26.04
-# questi creano l'immagine
-RUN apt update
-RUN apt install -y apache2
 
+# Installa Apache nell'immagine
+RUN apt-get update && apt-get install -y apache2
+# cleanup file temp di apt
+RUN apt clean
+RUN rm -rf /var/lib/apt/lists/
 
-#il cmd server a far partire il comando principale del container
-#era nel CMD del json (inspect) adella vecchia immagine
-CMD apachectl -D FOREGROUND  
+# Copia la pagina e il foglio di stile nella directory pubblica di Apache
+COPY index.html /var/www/html/index.html
+COPY style.css /var/www/html/style.css
+
+# Mantiene Apache in foreground: Apache diventa il processo principale del container
+CMD ["apachectl", "-D", "FOREGROUND"]
