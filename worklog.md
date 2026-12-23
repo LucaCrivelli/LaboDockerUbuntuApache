@@ -550,3 +550,20 @@ con messaggio
 
  nuova build v3
  docker build -f ubuntu-apache:3 .
+ 
+
+  => [3/6] RUN apt clean                                                                                                                                                             0.2s
+ => [4/6] RUN rm -rf /var/lib/apt/lists/              
+
+
+ osserviamo che le dimensioni immagine non cambiano
+
+ come mai?
+
+ -> layer immutabili
+ eliminare con un nuovo layer non toglie i dati ma li "maschera"
+
+ > eliminare deve essere fatto nello stesso layer di quando si aggiungono, altrimeni non si guadagna spazio
+
+ test
+ nuova build
