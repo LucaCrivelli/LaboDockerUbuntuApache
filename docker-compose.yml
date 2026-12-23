@@ -1,0 +1,35 @@
+name: stack-php-db
+services:
+  db:
+    image: 'mysql:latest'
+    environment:
+      - MYSQL_PASSWORD=${STACK_DB_PASS}
+      - MYSQL_USER=${STACK_DB_USER}
+      - MYSQL_DATABASE=${STACK_DB_NAME}
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+    container_name: miodb-mysql
+    networks:
+      - net
+
+  wweb:
+    build: .  # usa il Dockerfile nella cartella attuale per fare la build
+    # image: miophp:1 # crea l'immagine usando l'istruzione build e da questo nome (non obbligatorio)
+    ports:
+      - ${PORT}:80
+    environment:
+      - DB_HOST=${STACK_DB_HOST}
+      - DB_USER=${STACK_DB_USER}
+      - DB_PASS=${STACK_DB_PASS}
+      - DB_NAME=${STACK_DB_NAME}
+    networks:
+      - net
+    
+
+networks:
+  net:
+
+volumes:
+  mysql-data: # volume creato in precedenza trami il comando docker volume create mysql-data
+    external: true
